@@ -1,0 +1,328 @@
+---
+// Poza mare pe toată lățimea (la Kinetic e piscina; aici intrarea cu firma), apoi galeria cabinetului, cu poze care
+// se deschid mari. Toate pozele sunt ale lui Răzvan.
+import { Picture, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import fotoIntrare from '../assets/foto/intrare.jpg';
+import receptie from '../assets/foto/receptie.jpg';
+import receptie2 from '../assets/foto/receptie-2.jpg';
+import cabinet1 from '../assets/foto/cabinet-1.jpg';
+import spalierMingi from '../assets/foto/spalier-mingi.jpg';
+import cabinet3 from '../assets/foto/cabinet-3.jpg';
+import usaLogo from '../assets/foto/usa-logo.jpg';
+import cabinet2 from '../assets/foto/cabinet-2.jpg';
+import patMasaj from '../assets/foto/pat-masaj.jpg';
+import cabinetTrx from '../assets/foto/cabinet-trx.jpg';
+
+const poze = [
+  { src: receptie, alt: 'Recepția, cu fotoliile mov de catifea' },
+  { src: cabinet1, alt: 'Camera de tratament cu masa reglabilă' },
+  { src: spalierMingi, alt: 'Spalierul, mingile de exerciții și masa de terapie' },
+  { src: cabinet3, alt: 'A doua cameră de tratament, cu vitrina pentru aparatură' },
+  { src: usaLogo, alt: 'Ușa cabinetului, cu logoul Restart Your Body' },
+  { src: receptie2, alt: 'Recepția văzută de la intrare' },
+  { src: cabinet2, alt: 'Camera de tratament de lângă fereastră' },
+  { src: cabinetTrx, alt: 'Sala cu spalier și TRX' },
+  { src: patMasaj, alt: 'Masa de masaj pregătită pentru ședință' },
+  { src: fotoIntrare, alt: 'Intrarea în cabinet, în ziua deschiderii' },
+];
+
+const mari = await Promise.all(poze.map((p) => getImage({ src: p.src, width: 1200, format: 'webp', quality: 80 })));
+const lightbox = poze.map((p, i) => ({ src: mari[i].src, alt: p.alt }));
+const vizibile = 5;
+---
+
+<div class="banda">
+  <Picture
+    src={fotoIntrare}
+    alt="Intrarea în Restart Your Body, pe Str. Nerva Traian 19A"
+    formats={['avif', 'webp']}
+    widths={[768, 1200, 1600]}
+    sizes="100vw"
+    quality={74}
+  />
+</div>
+
+<section id="cabinet" class="sectiune" aria-labelledby="cabinet-titlu">
+  <div class="container-site">
+    <div class="cabinet-cap">
+      <h2 id="cabinet-titlu" class="titlu-2">Cabinetul</h2>
+      <p class="text-mare">
+        Recepția, camerele de tratament și sala cu spalier, pe Str. Nerva Traian 19A, bloc M71. Pacienții pomenesc des în
+        recenzii cât de curat e.
+      </p>
+    </div>
+
+    <ul class="galerie">
+      {
+        poze.slice(0, vizibile).map((p, i) => (
+          <li class:list={['galerie-item', i === 0 && 'galerie-mare']}>
+            <button type="button" class="galerie-buton" data-deschide={i}>
+              <span class="foto galerie-foto">
+                <Picture
+                  src={p.src}
+                  alt={p.alt}
+                  formats={['avif', 'webp']}
+                  widths={i === 0 ? [480, 768] : [360, 560]}
+                  sizes={i === 0 ? '(min-width: 900px) 600px, 100vw' : '(min-width: 900px) 300px, 50vw'}
+                  quality={76}
+                />
+              </span>
+              {i === vizibile - 1 && (
+                <span class="galerie-mai-mult">
+                  <Icon name="plus" class="size-5" />
+                  încă {poze.length - vizibile} poze
+                </span>
+              )}
+              <span class="sr-only">Deschide poza mare: {p.alt}</span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<dialog class="lightbox" data-lightbox aria-label="Pozele cabinetului">
+  <div class="lightbox-in">
+    <img data-lightbox-img src={lightbox[0].src} alt={lightbox[0].alt} loading="lazy" />
+    <p class="lightbox-text">
+      <span data-lightbox-alt></span>
+      <span class="lightbox-nr" data-lightbox-nr></span>
+    </p>
+    <button type="button" class="lightbox-btn lightbox-inchide" data-lightbox-inchide aria-label="Închide">
+      <Icon name="close" class="size-6" />
+    </button>
+    <button type="button" class="lightbox-btn lightbox-prev" data-lightbox-pas="-1" aria-label="Poza anterioară">
+      <Icon name="arrow-left" class="size-6" />
+    </button>
+    <button type="button" class="lightbox-btn lightbox-next" data-lightbox-pas="1" aria-label="Poza următoare">
+      <Icon name="arrow-right" class="size-6" />
+    </button>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ lightbox }}>
+  window.__pozeCabinet = lightbox;
+</script>
+
+<style>
+  .banda {
+    height: clamp(240px, 36vw, 540px);
+    overflow: hidden;
+    background: var(--color-fond);
+  }
+  .banda :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+
+  .cabinet-cap {
+    max-width: 44rem;
+  }
+  .cabinet-cap p {
+    margin-top: 12px;
+  }
+
+  .galerie {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+  .galerie-mare {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 900px) {
+    .galerie {
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      height: clamp(520px, 52vw, 680px);
+    }
+    .galerie-mare {
+      grid-column: 1;
+      grid-row: 1 / 3;
+    }
+  }
+  .galerie-item {
+    min-height: 0;
+  }
+  .galerie-buton {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
+    border-radius: var(--radius-foto);
+  }
+  .galerie-foto {
+    display: block;
+    aspect-ratio: 3 / 4;
+  }
+  .galerie-mare .galerie-foto {
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 900px) {
+    .galerie-foto,
+    .galerie-mare .galerie-foto {
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+  .galerie-foto :global(img) {
+    transition: transform 400ms var(--ease-out-soft);
+  }
+  .galerie-buton:hover .galerie-foto :global(img) {
+    transform: scale(1.03);
+  }
+  .galerie-mai-mult {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--radius-foto);
+    background: rgb(34 19 39 / 0.58);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(20 12 24 / 0.96);
+    color: #fff;
+  }
+  .lightbox::backdrop {
+    background: rgb(20 12 24 / 0.96);
+  }
+  .lightbox-in {
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    padding: 64px 16px 20px;
+  }
+  @media (min-width: 900px) {
+    .lightbox-in {
+      padding: 56px 96px 24px;
+    }
+  }
+  .lightbox img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+  .lightbox-text {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    font-size: 15px;
+    color: #ddd3e2;
+  }
+  .lightbox-nr {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .lightbox-btn {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    transition: background-color 180ms var(--ease-out-soft);
+  }
+  .lightbox-btn:hover {
+    background: rgb(255 255 255 / 0.22);
+  }
+  .lightbox-inchide {
+    top: 10px;
+    right: 12px;
+  }
+  .lightbox-prev,
+  .lightbox-next {
+    top: 50%;
+    translate: 0 -50%;
+  }
+  .lightbox-prev {
+    left: 20px;
+  }
+  .lightbox-next {
+    right: 20px;
+  }
+  @media (max-width: 899px) {
+    .lightbox-prev,
+    .lightbox-next {
+      top: 10px;
+      translate: none;
+    }
+    .lightbox-prev {
+      left: 12px;
+    }
+    .lightbox-next {
+      left: 68px;
+      right: auto;
+    }
+  }
+</style>
+
+<script>
+  const poze = (window as unknown as { __pozeCabinet: { src: string; alt: string }[] }).__pozeCabinet;
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]')!;
+  const alt = dialog.querySelector<HTMLElement>('[data-lightbox-alt]')!;
+  const nr = dialog.querySelector<HTMLElement>('[data-lightbox-nr]')!;
+  let curent = 0;
+
+  const arata = (i: number) => {
+    curent = (i + poze.length) % poze.length;
+    img.src = poze[curent].src;
+    img.alt = poze[curent].alt;
+    alt.textContent = poze[curent].alt;
+    nr.textContent = `${curent + 1} / ${poze.length}`;
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-deschide]').forEach((b) =>
+    b.addEventListener('click', () => {
+      arata(Number(b.dataset.deschide));
+      dialog.showModal();
+    }),
+  );
+  dialog.querySelectorAll<HTMLButtonElement>('[data-lightbox-pas]').forEach((b) =>
+    b.addEventListener('click', () => arata(curent + Number(b.dataset.lightboxPas))),
+  );
+  dialog.querySelector('[data-lightbox-inchide]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') arata(curent + 1);
+    if (e.key === 'ArrowLeft') arata(curent - 1);
+  });
+  // Click pe fundal (nu pe poză sau butoane) închide.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as HTMLElement).classList.contains('lightbox-in')) dialog.close();
+  });
+  // Swipe stânga / dreapta pe telefon.
+  let x0: number | null = null;
+  dialog.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+  dialog.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) arata(curent + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+</script>

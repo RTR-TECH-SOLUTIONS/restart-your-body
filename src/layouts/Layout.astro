@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlotant from '../components/WhatsAppFlotant.astro';
+import { u } from '../lib/cale';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+// Demo: doar baza minimă de SEO (SEO-ul complet vine la proiectul real).
+const {
+  title = 'Restart Your Body · Masaj sportiv, dry needling și terapii manuale în Sectorul 3, București',
+  description = 'Cabinetul lui Răzvan Iosif de pe Str. Nerva Traian 19A: masaj sportiv, dry needling, tehnici osteopatice, kinesio taping și recuperare pentru dureri de spate, cervicală, umăr și genunchi.',
+} = Astro.props;
+
+// Copia de pe demo.mrwebsites.ro nu se indexează.
+const esteDemo = import.meta.env.BASE_URL !== '/';
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#591d8a" />
+    {esteDemo && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+  </head>
+  <body>
+    <a href="#continut" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-bold">
+      Sari la conținut
+    </a>
+    <Header />
+    <main id="continut">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlotant />
+  </body>
+</html>

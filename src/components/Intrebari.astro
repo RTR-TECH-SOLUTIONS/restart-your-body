@@ -1,0 +1,110 @@
+---
+// Întrebări frecvente, luate ca idee de la kinomed.ro (Kinetic nu le are pe prima pagină).
+import Icon from './Icon.astro';
+import { firma, intrebari, linkWhatsApp } from '../data/site';
+---
+
+<section class="sectiune intrebari" aria-labelledby="intrebari-titlu">
+  <div class="container-site intrebari-grid">
+    <div class="intrebari-cap">
+      <h2 id="intrebari-titlu" class="titlu-2">Întrebări frecvente</h2>
+      <p class="text-mare">Nu găsești răspunsul? Scrie-i lui Răzvan pe WhatsApp sau sună-l între ședințe.</p>
+      <div class="intrebari-cta">
+        <a href={linkWhatsApp('Bună ziua! Am o întrebare despre terapie.')} target="_blank" rel="noopener" class="btn btn-mov">
+          <Icon name="whatsapp" class="size-5" />
+          Scrie pe WhatsApp
+        </a>
+        <a href={firma.telefonHref} class="link-sageata">
+          <Icon name="phone" class="size-4" />
+          {firma.telefon}
+        </a>
+      </div>
+    </div>
+
+    <div class="acordeon">
+      {
+        intrebari.map((i, k) => (
+          <details name="intrebari" open={k === 0}>
+            <summary>
+              <span>{i.q}</span>
+              <Icon name="plus" class="size-5 semn" />
+            </summary>
+            <p>{i.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .intrebari {
+    background: var(--color-fond);
+  }
+  .intrebari-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .intrebari-grid {
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(48px, 6vw, 96px);
+      align-items: start;
+    }
+    .intrebari-cap {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+    }
+  }
+  .intrebari-cap p {
+    margin-top: 12px;
+  }
+  .intrebari-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin-top: 24px;
+  }
+
+  .acordeon {
+    display: grid;
+    gap: 10px;
+  }
+  details {
+    background: #fff;
+    border-radius: var(--radius-foto);
+    border: 1px solid transparent;
+    transition: border-color 180ms var(--ease-out-soft);
+  }
+  details[open] {
+    border-color: var(--color-mov-linie);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(.semn) {
+    flex-shrink: 0;
+    color: var(--color-mov);
+    transition: rotate 200ms var(--ease-out-soft);
+  }
+  details[open] summary :global(.semn) {
+    rotate: 45deg;
+  }
+  details p {
+    padding: 0 20px 20px;
+  }
+</style>

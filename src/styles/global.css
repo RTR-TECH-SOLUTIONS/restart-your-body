@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "@fontsource-variable/montserrat/wght.css";
+@import "@fontsource-variable/open-sans";
+
+/*
+  Structura vine de la kinetic.ro (aleasă de Mario pe 18 dec 2026): bară de contact sus, header alb cu buton plin,
+  hero cu „Mă doare [zona]”, zonele corpului desenate din linii, „de ce noi” pe rânduri poză + text, terapii,
+  poză mare pe toată lățimea, pachete, recenzii, programare cu formular, footer închis.
+  Ce NU luăm de la ei: titlurile italice condensate cu majuscule (semnătura lor) și cifrele pe contur.
+  Culorile: movul din logoul și firma lui Răzvan (singurul accent, ca roșul la Kinetic), griul cald al pereților
+  din cabinet pe fundalul secțiunilor și prunul închis al fotoliilor de la recepție în footer.
+*/
+@theme {
+  --font-sans: "Open Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-mov: #591d8a; /* logo: butoane, linkuri, iconițe (10,6:1 pe alb) */
+  --color-mov-hover: #461469;
+  --color-mov-deschis: #f2ecf6; /* fundal pentru zona aleasă și etichete */
+  --color-mov-linie: #d9cce4;
+  --color-lila: #c9b4dc; /* accent pe fundal închis */
+  --color-ink: #1f1a24;
+  --color-body: #443e49;
+  --color-muted: #6c6571;
+  --color-fond: #f6f4f2; /* griul cald al pereților din cabinet */
+  --color-line: #e5e0dc;
+  --color-noapte: #221327; /* prunul fotoliilor de la recepție */
+  --color-noapte-2: #2e1d34;
+  --color-whatsapp: #25d366;
+
+  --radius-ui: 8px;
+  --radius-foto: 10px;
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+:root {
+  --header-h: 68px;
+  --container: 1240px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 84px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 12px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--color-body);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mov);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .sectiune {
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+
+  .titlu-1 {
+    font-size: clamp(2.1rem, 1.25rem + 3.3vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.08;
+  }
+
+  .titlu-2 {
+    font-size: clamp(1.85rem, 1.25rem + 2.2vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .titlu-3 {
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .text-mare {
+    font-size: clamp(1.02rem, 0.95rem + 0.3vw, 1.15rem);
+    line-height: 1.7;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: var(--radius-ui);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition:
+      background-color 180ms var(--ease-out-soft),
+      color 180ms var(--ease-out-soft),
+      border-color 180ms var(--ease-out-soft),
+      box-shadow 180ms var(--ease-out-soft);
+  }
+
+  .btn-mov {
+    background: var(--color-mov);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(34 19 39 / 0.18);
+  }
+  .btn-mov:hover {
+    background: var(--color-mov-hover);
+  }
+
+  .btn-contur {
+    border: 1.5px solid var(--color-mov);
+    color: var(--color-mov);
+    background: #fff;
+  }
+  .btn-contur:hover {
+    background: var(--color-mov);
+    color: #fff;
+  }
+
+  .btn-alb {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-alb:hover {
+    background: var(--color-mov-deschis);
+  }
+
+  .link-sageata {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-mov);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .link-sageata:hover {
+    color: var(--color-mov-hover);
+  }
+
+  .foto {
+    border-radius: var(--radius-foto);
+    overflow: hidden;
+    background: var(--color-fond);
+  }
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}

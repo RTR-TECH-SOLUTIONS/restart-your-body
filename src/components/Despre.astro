@@ -1,0 +1,116 @@
+---
+// În locul secțiunii „Echipa noastră” de la Kinetic: Răzvan lucrează singur.
+// TODO(real): o poză portret cu Răzvan și lista reală a cursurilor / certificărilor (le vedem pe peretele din poză).
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import fotoDiplome from '../assets/foto/cabinet-diplome.jpg';
+import { firma } from '../data/site';
+---
+
+<section id="despre" class="sectiune despre" aria-labelledby="despre-titlu">
+  <div class="container-site despre-grid">
+    <div class="foto despre-foto">
+      <Picture
+        src={fotoDiplome}
+        alt="Cabinetul de tratament, cu diplomele lui Răzvan pe perete"
+        formats={['avif', 'webp']}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 900px) 520px, 100vw"
+        quality={78}
+      />
+    </div>
+
+    <div class="despre-text">
+      <h2 id="despre-titlu" class="titlu-2">Despre Răzvan</h2>
+      <p class="text-mare">
+        {firma.terapeut} lucrează cu oameni care au dureri de spate, de gât sau de umăr și cu sportivi care vor să se întoarcă
+        la antrenament. Restart Your Body e cabinetul lui de pe Nerva Traian, cu camere de tratament separate, spalier, TRX și
+        aparatură Compex.
+      </p>
+      <p>
+        Abordarea lui e simplă: înainte să lucreze pe zona care doare, caută de unde vine durerea. Îți explică ce a găsit,
+        lucrează pe cauză și te învață ce să faci acasă ca problema să nu revină. De aici vin cele {firma.recenzii} de recenzii
+        de pe Google, aproape toate de 5 stele.
+      </p>
+      <p>Pe peretele cabinetului stau diplomele cursurilor pe care le-a făcut de-a lungul anilor.</p>
+
+      <ul class="despre-puncte">
+        <li><Icon name="check" class="size-5" /> Masaj sportiv și terapie manuală</li>
+        <li><Icon name="check" class="size-5" /> Dry needling și puncte trigger</li>
+        <li><Icon name="check" class="size-5" /> Tehnici osteopatice și chiropractice</li>
+        <li><Icon name="check" class="size-5" /> Antrenament personal și recuperare</li>
+      </ul>
+
+      <div class="despre-cta">
+        <a href="#programare" class="btn btn-mov">Programează-te la Răzvan</a>
+        <a href={firma.instagram} target="_blank" rel="noopener" class="link-sageata">
+          <Icon name="instagram" class="size-5" />
+          @restartyourbody.ro
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .despre {
+    background: var(--color-fond);
+  }
+  .despre-grid {
+    display: grid;
+    gap: 32px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .despre-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: clamp(48px, 6vw, 96px);
+    }
+  }
+  .despre-foto {
+    aspect-ratio: 4 / 4.6;
+  }
+  @media (max-width: 899px) {
+    .despre-foto {
+      aspect-ratio: 4 / 3.2;
+    }
+    .despre-foto :global(img) {
+      object-position: 50% 30%;
+    }
+  }
+  .despre-text p {
+    margin-top: 16px;
+  }
+  .despre-text p:first-of-type {
+    margin-top: 20px;
+  }
+  .despre-puncte {
+    display: grid;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  @media (min-width: 600px) {
+    .despre-puncte {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .despre-puncte li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .despre-puncte :global(svg) {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--color-mov);
+  }
+  .despre-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 32px;
+  }
+</style>

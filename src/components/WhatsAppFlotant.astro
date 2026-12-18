@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { linkWhatsApp } from '../data/site';
+---
+
+<a
+  href={linkWhatsApp('Bună ziua! Aș dori o programare la Restart Your Body.')}
+  target="_blank"
+  rel="noopener"
+  class="wa-flotant"
+  aria-label="Scrie-ne pe WhatsApp"
+>
+  <Icon name="whatsapp" class="size-7" />
+</a>
+
+<style>
+  .wa-flotant {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--color-whatsapp);
+    color: #fff;
+    box-shadow:
+      0 2px 6px rgb(0 0 0 / 0.18),
+      0 10px 24px -8px rgb(0 0 0 / 0.35);
+    transition: transform 180ms var(--ease-out-soft);
+  }
+  .wa-flotant:hover {
+    transform: translateY(-2px);
+  }
+  @media (min-width: 1024px) {
+    .wa-flotant {
+      right: 24px;
+      bottom: 24px;
+    }
+  }
+</style>

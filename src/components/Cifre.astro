@@ -1,0 +1,70 @@
+---
+// „Rezultate care se văd” de la Kinetic, dar doar cu cifre reale, din profilul Google al cabinetului.
+import { firma } from '../data/site';
+
+const cifre = [
+  { mare: firma.nota, mic: 'nota pe Google' },
+  { mare: String(firma.recenzii), mic: 'de recenzii, 76 de 5 stele' },
+  { mare: '6 zile', mic: 'pe săptămână, de luni până sâmbătă' },
+  // TODO(real): anul deschiderii, confirmat de Răzvan (primele recenzii pe Google sunt din iunie 2022).
+  { mare: '2022', mic: 'cabinetul de pe Nerva Traian' },
+];
+---
+
+<section class="cifre" aria-label="Restart Your Body în cifre">
+  <div class="container-site">
+    <ul class="cifre-lista">
+      {
+        cifre.map((c) => (
+          <li>
+            <span class="cifra">{c.mare}</span>
+            <span class="eticheta">{c.mic}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cifre {
+    border-top: 1px solid var(--color-line);
+    background: #fff;
+  }
+  .cifre-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @media (min-width: 900px) {
+    .cifre-lista {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .cifre-lista li {
+    display: grid;
+    gap: 2px;
+    padding: 28px 16px 28px 0;
+  }
+  @media (min-width: 900px) {
+    .cifre-lista li {
+      padding: 36px 24px;
+      border-left: 1px solid var(--color-line);
+    }
+    .cifre-lista li:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+  }
+  .cifra {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-mov);
+  }
+  .eticheta {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+</style>

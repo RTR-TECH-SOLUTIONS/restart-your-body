@@ -1,0 +1,250 @@
+---
+// „Ce spun pacienții Kinetic”: carduri cu text și inițiale, săgeți sub ele. Aici recenziile sunt reale, de pe Google,
+// cu numele și luna în care au fost scrise; textele lungi se deschid cu „Citește tot”.
+import Icon from './Icon.astro';
+import { firma, recenzii } from '../data/site';
+
+const initiale = (nume: string) =>
+  nume
+    .split(/[\s-]+/)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join('');
+---
+
+<section id="recenzii" class="sectiune" aria-labelledby="recenzii-titlu">
+  <div class="container-site">
+    <div class="recenzii-cap">
+      <div>
+        <h2 id="recenzii-titlu" class="titlu-2">Ce spun pacienții</h2>
+        <a href={firma.google} target="_blank" rel="noopener" class="nota">
+          <span class="nota-cifra">{firma.nota}</span>
+          <span>
+            <span class="stele" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map(() => <Icon name="star" class="size-4" />)}
+            </span>
+            <span class="nota-text">{firma.recenzii} de recenzii pe Google</span>
+          </span>
+        </a>
+      </div>
+      <div class="recenzii-sageti">
+        <button type="button" class="sageata" data-rec-sageata="-1" aria-label="Recenziile anterioare">
+          <Icon name="arrow-left" class="size-5" />
+        </button>
+        <button type="button" class="sageata sageata-plina" data-rec-sageata="1" aria-label="Recenziile următoare">
+          <Icon name="arrow-right" class="size-5" />
+        </button>
+      </div>
+    </div>
+
+    <ul class="recenzii-pista" data-rec-pista>
+      {
+        recenzii.map((r) => (
+          <li class="recenzie">
+            <blockquote class:list={['recenzie-text', r.text.length > 260 && 'lunga']}>
+              <p>{r.text}</p>
+            </blockquote>
+            {r.text.length > 260 && (
+              <button type="button" class="citeste" aria-expanded="false">
+                Citește tot
+              </button>
+            )}
+            <footer class="recenzie-autor">
+              <span class="initiale" aria-hidden="true">{initiale(r.nume)}</span>
+              <span>
+                <strong>{r.nume}</strong>
+                <span class="data">{r.data}</span>
+              </span>
+            </footer>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a href={firma.google} target="_blank" rel="noopener" class="link-sageata toate">
+      Vezi toate recenziile pe Google
+      <Icon name="arrow-right" class="size-4" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .recenzii-cap {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    color: var(--color-ink);
+  }
+  .nota-cifra {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--color-ink);
+  }
+  .stele {
+    display: flex;
+    gap: 1px;
+    color: #e8a317;
+  }
+  .nota-text {
+    display: block;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .nota:hover .nota-text {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .recenzii-sageti {
+    display: none;
+    gap: 10px;
+  }
+  @media (min-width: 768px) {
+    .recenzii-sageti {
+      display: flex;
+    }
+  }
+  .sageata {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .sageata:hover {
+    border-color: var(--color-mov);
+  }
+  .sageata-plina {
+    background: var(--color-mov);
+    border-color: var(--color-mov);
+    color: #fff;
+  }
+  .sageata:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .recenzii-pista {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(85%, 340px);
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin: clamp(24px, 4vw, 40px) calc(var(--gutter) * -1) 0;
+    padding: 0 var(--gutter) 6px;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .recenzii-pista::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .recenzii-pista {
+      grid-auto-columns: calc((100% - 3 * 16px - 2 * var(--gutter)) / 4);
+    }
+  }
+  .recenzie {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 300px;
+    padding: 24px;
+    border-radius: var(--radius-foto);
+    background: var(--color-fond);
+    scroll-snap-align: start;
+  }
+  .recenzie-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-body);
+  }
+  .recenzie-text.lunga:not(.deschisa) p {
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .citeste {
+    align-self: flex-start;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-mov);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .recenzie-autor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .recenzie-autor strong {
+    display: block;
+    font-size: 15px;
+    color: var(--color-ink);
+  }
+  .data {
+    display: block;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+  .initiale {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-mov);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: #fff;
+  }
+  .toate {
+    margin-top: 28px;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.recenzie .citeste').forEach((b) =>
+    b.addEventListener('click', () => {
+      const text = b.previousElementSibling as HTMLElement;
+      const deschis = text.classList.toggle('deschisa');
+      b.setAttribute('aria-expanded', String(deschis));
+      b.textContent = deschis ? 'Arată mai puțin' : 'Citește tot';
+    }),
+  );
+
+  const pista = document.querySelector<HTMLElement>('[data-rec-pista]')!;
+  const sageti = [...document.querySelectorAll<HTMLButtonElement>('[data-rec-sageata]')];
+  sageti.forEach((s) =>
+    s.addEventListener('click', () => {
+      const card = pista.querySelector<HTMLElement>('.recenzie')!;
+      pista.scrollBy({
+        left: Number(s.dataset.recSageata) * (card.offsetWidth + 16),
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      });
+    }),
+  );
+  const actualizeaza = () => {
+    sageti[0].disabled = pista.scrollLeft < 4;
+    sageti[1].disabled = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 4;
+  };
+  pista.addEventListener('scroll', actualizeaza, { passive: true });
+  addEventListener('resize', actualizeaza);
+  actualizeaza();
+</script>

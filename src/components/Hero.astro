@@ -1,0 +1,211 @@
+---
+// Ca la Kinetic: poza reală de la lucru + „Mă doare [zona] → Vezi ce facem”. Poza lui Răzvan e verticală și nu e HD,
+// deci pe desktop stă în dreapta (până la marginea ecranului), nu pe toată lățimea.
+// TODO(real): o poză nouă, orizontală și la rezoluție mare, cu Răzvan la lucru.
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import fotoRazvan from '../assets/foto/razvan-compex.jpg';
+import { firma, zone } from '../data/site';
+---
+
+<section class="hero" aria-labelledby="hero-titlu">
+  <div class="hero-foto">
+    <Picture
+      src={fotoRazvan}
+      alt="Răzvan Iosif lucrează cu pistolul de masaj Compex pe spatele unui pacient"
+      formats={['avif', 'webp']}
+      widths={[480, 768, 1024]}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      quality={80}
+    />
+  </div>
+
+  <div class="hero-text">
+    <h1 id="hero-titlu" class="titlu-1">Tratăm cauza durerii, nu doar simptomul.</h1>
+    <p class="text-mare hero-sub">
+      Masaj sportiv, dry needling și tehnici osteopatice pentru dureri de spate, cervicală, umăr și recuperare după
+      accidentări. Cabinetul lui {firma.terapeut}, pe Nerva Traian, în Sectorul 3.
+    </p>
+
+    <form class="selector" action="#afectiuni" data-selector-hero>
+      <label for="hero-zona" class="selector-eticheta">Mă doare</label>
+      <span class="selector-camp">
+        <select id="hero-zona" name="zona">
+          {zone.map((z) => <option value={z.id}>{z.optiune}</option>)}
+        </select>
+        <Icon name="chevron-down" class="size-5 selector-sageata" />
+      </span>
+      <button type="submit" class="btn btn-mov selector-buton">
+        Vezi ce facem
+        <Icon name="arrow-right" class="size-4" />
+      </button>
+    </form>
+
+    <div class="hero-dovada">
+      <a href={firma.google} target="_blank" rel="noopener" class="nota-google">
+        <span class="stele" aria-hidden="true">
+          {[1, 2, 3, 4, 5].map(() => <Icon name="star" class="size-4" />)}
+        </span>
+        <span><strong>{firma.nota}</strong> pe Google, din {firma.recenzii} de recenzii</span>
+      </a>
+      <span class="hero-tel">
+        sau sună la <a href={firma.telefonHref}>{firma.telefon}</a>
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    background: #fff;
+  }
+  .hero-foto {
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    background: var(--color-fond);
+  }
+  .hero-foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 30%;
+  }
+  .hero-text {
+    padding: 28px var(--gutter) 48px;
+  }
+  .hero-sub {
+    margin-top: 16px;
+    max-width: 34rem;
+  }
+
+  .selector {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 28px;
+    padding: 12px 12px 12px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(34 19 39 / 0.06),
+      0 12px 28px -18px rgb(34 19 39 / 0.35);
+    max-width: 34rem;
+  }
+  .selector-eticheta {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .selector-camp {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+  .selector-camp select {
+    appearance: none;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 40px 0 12px;
+    border-radius: var(--radius-ui);
+    background: var(--color-mov-deschis);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    font-weight: 700;
+    color: var(--color-mov);
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  .selector-camp :global(.selector-sageata) {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--color-mov);
+    pointer-events: none;
+  }
+  .selector-buton {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 520px) {
+    .selector {
+      grid-template-columns: auto 1fr auto;
+    }
+    .selector-buton {
+      grid-column: auto;
+    }
+  }
+
+  .hero-dovada {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: 22px;
+    font-size: 15px;
+  }
+  .nota-google {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-ink);
+  }
+  .nota-google:hover span:last-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .stele {
+    display: inline-flex;
+    gap: 1px;
+    color: #e8a317;
+  }
+  .hero-tel {
+    color: var(--color-muted);
+  }
+  .hero-tel a {
+    font-weight: 700;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      grid-template-columns:
+        minmax(var(--gutter), 1fr)
+        minmax(0, calc(var(--container) * 0.5))
+        minmax(0, calc(var(--container) * 0.5))
+        minmax(var(--gutter), 1fr);
+      min-height: clamp(560px, calc(100svh - var(--header-h) - 36px - 120px), 720px);
+    }
+    .hero-text {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: center;
+      padding: 56px 48px 64px 0;
+    }
+    .hero-foto {
+      grid-column: 3 / 5;
+      grid-row: 1;
+      aspect-ratio: auto;
+    }
+    .hero-foto :global(img) {
+      object-position: 50% 35%;
+    }
+  }
+</style>
+
+<script>
+  // Alegerea din hero deschide zona în secțiunea „Ce te doare?” (Zone.astro ascultă evenimentul).
+  const form = document.querySelector<HTMLFormElement>('[data-selector-hero]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const zona = (form.elements.namedItem('zona') as HTMLSelectElement).value;
+    document.dispatchEvent(new CustomEvent('alege-zona', { detail: { zona, derulare: true } }));
+  });
+</script>

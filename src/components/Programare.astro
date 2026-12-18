@@ -1,0 +1,371 @@
+---
+// „Programează-te online” de la Kinetic: titlul în stânga, formularul în dreapta. Formularul nu are server:
+// compune mesajul și îl deschide în WhatsApp, la numărul lui Răzvan. Dedesubt, adresa, programul și harta.
+// TODO(real): dacă Răzvan vrea programări cu oră fixă, un calendar (Cal.com / Google Calendar) în locul formularului.
+import Icon from './Icon.astro';
+import HartaGoogle from './HartaGoogle.astro';
+import { firma, zone, terapii, linkWhatsApp } from '../data/site';
+---
+
+<section id="programare" class="sectiune programare" aria-labelledby="programare-titlu">
+  <div class="container-site programare-grid">
+    <div class="programare-cap">
+      <h2 id="programare-titlu" class="titlu-2">Programează-te</h2>
+      <p class="text-mare">
+        Spune-ne ce te doare și când ți-ar conveni. Mesajul se deschide în WhatsApp, iar Răzvan îți răspunde cu ora exactă.
+      </p>
+      <ul class="contact-rapid">
+        <li>
+          <a href={firma.telefonHref}>
+            <Icon name="phone" class="size-5" />
+            <span>
+              <strong>{firma.telefon}</strong>
+              <span>Sună sau lasă un mesaj</span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={linkWhatsApp('Bună ziua! Aș dori o programare.')} target="_blank" rel="noopener">
+            <Icon name="whatsapp" class="size-5" />
+            <span>
+              <strong>WhatsApp</strong>
+              <span>Scrie-i direct lui Răzvan</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="formular" data-formular novalidate>
+      <div class="camp">
+        <label for="f-nume">Nume și prenume</label>
+        <input id="f-nume" name="nume" type="text" autocomplete="name" required />
+        <span class="eroare" data-eroare="nume">Scrie-ne numele tău.</span>
+      </div>
+      <div class="camp">
+        <label for="f-telefon">Telefon</label>
+        <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+        <span class="eroare" data-eroare="telefon">Scrie un număr de telefon valid, de exemplu 07xx xxx xxx.</span>
+      </div>
+      <div class="camp">
+        <label for="f-zona">Ce te doare</label>
+        <select id="f-zona" name="zona">
+          {zone.map((z) => <option value={z.id}>{z.titlu}</option>)}
+          <option value="altceva">Altceva / vreau doar un masaj</option>
+        </select>
+      </div>
+      <div class="camp">
+        <label for="f-terapie">Terapia</label>
+        <select id="f-terapie" name="terapie">
+          <option value="">Nu știu încă, vreau o evaluare</option>
+          {terapii.map((t) => <option value={t.titlu}>{t.titlu}</option>)}
+        </select>
+      </div>
+      <div class="camp">
+        <label for="f-zi">Ziua</label>
+        <select id="f-zi" name="zi">
+          <option>Cât mai repede</option>
+          <option>Luni</option>
+          <option>Marți</option>
+          <option>Miercuri</option>
+          <option>Joi</option>
+          <option>Vineri</option>
+          <option>Sâmbătă</option>
+        </select>
+      </div>
+      <div class="camp">
+        <label for="f-interval">Intervalul</label>
+        <select id="f-interval" name="interval">
+          <option>Oricând</option>
+          <option>Dimineața (8–12)</option>
+          <option>La prânz (12–16)</option>
+          <option>Seara (16–20)</option>
+        </select>
+      </div>
+      <div class="camp camp-lat">
+        <label for="f-mesaj">Mesaj <span class="optional">opțional</span></label>
+        <textarea id="f-mesaj" name="mesaj" rows="3" placeholder="De cât timp te doare, ce ai încercat până acum"></textarea>
+      </div>
+      <div class="camp-lat formular-final">
+        <button type="submit" class="btn btn-mov">
+          <Icon name="whatsapp" class="size-5" />
+          Trimite pe WhatsApp
+        </button>
+        <p class="nota-formular" data-stare role="status">Datele ajung doar la Răzvan, în WhatsApp.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="contact" class="locatie" aria-labelledby="locatie-titlu">
+  <div class="container-site locatie-grid">
+    <div class="locatie-info">
+      <h2 id="locatie-titlu" class="titlu-3">Unde ne găsești</h2>
+      <p class="adresa">
+        <Icon name="pin" class="size-5" />
+        <span>
+          {firma.strada}<br />
+          {firma.zona}
+        </span>
+      </p>
+      <dl class="program">
+        {
+          firma.program.map((p) => (
+            <div>
+              <dt>{p.zile}</dt>
+              <dd>{p.ore}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <a href={firma.google} target="_blank" rel="noopener" class="link-sageata">
+        Deschide în Google Maps
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    </div>
+    <div class="harta">
+      <HartaGoogle loc={firma.locHarta} titlu="Harta: Restart Your Body, Str. Nerva Traian 19A, Sector 3" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .programare-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 900px) {
+    .programare-grid {
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(48px, 6vw, 96px);
+      align-items: start;
+    }
+  }
+  .programare-cap p {
+    margin-top: 12px;
+  }
+  .contact-rapid {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .contact-rapid a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: var(--radius-foto);
+    border: 1px solid var(--color-line);
+    transition: border-color 180ms var(--ease-out-soft);
+  }
+  .contact-rapid a:hover {
+    border-color: var(--color-mov);
+  }
+  .contact-rapid :global(svg) {
+    flex-shrink: 0;
+    color: var(--color-mov);
+  }
+  .contact-rapid strong {
+    display: block;
+    font-family: var(--font-display);
+    color: var(--color-ink);
+  }
+  .contact-rapid span span {
+    display: block;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .formular {
+    display: grid;
+    gap: 16px;
+    padding: clamp(20px, 3.5vw, 36px);
+    border-radius: var(--radius-foto);
+    background: var(--color-fond);
+  }
+  @media (min-width: 600px) {
+    .formular {
+      grid-template-columns: 1fr 1fr;
+    }
+    .camp-lat {
+      grid-column: 1 / -1;
+    }
+  }
+  .camp {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .camp label {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .optional {
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+  .camp input,
+  .camp select,
+  .camp textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid #d6cfd3;
+    border-radius: var(--radius-ui);
+    background: #fff;
+    font: inherit;
+    color: var(--color-ink);
+    transition: border-color 160ms var(--ease-out-soft);
+  }
+  .camp select {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23591d8a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+  }
+  .camp textarea {
+    resize: vertical;
+  }
+  .camp input:focus,
+  .camp select:focus,
+  .camp textarea:focus {
+    outline: 2px solid var(--color-mov);
+    outline-offset: 0;
+    border-color: var(--color-mov);
+  }
+  .eroare {
+    display: none;
+    font-size: 13px;
+    color: #b42318;
+  }
+  .camp.invalid input {
+    border-color: #b42318;
+  }
+  .camp.invalid .eroare {
+    display: block;
+  }
+  .formular-final {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 4px;
+  }
+  .nota-formular {
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+
+  .locatie {
+    padding-bottom: clamp(64px, 8vw, 112px);
+  }
+  .locatie-grid {
+    display: grid;
+    gap: 24px;
+    padding-top: clamp(40px, 5vw, 56px);
+    border-top: 1px solid var(--color-line);
+  }
+  @media (min-width: 900px) {
+    .locatie-grid {
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(48px, 6vw, 96px);
+    }
+  }
+  .adresa {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .adresa :global(svg) {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--color-mov);
+  }
+  .program {
+    display: grid;
+    gap: 6px;
+    margin: 20px 0 24px;
+    max-width: 22rem;
+  }
+  .program div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--color-line);
+  }
+  .program dd {
+    font-weight: 600;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .harta {
+    height: clamp(300px, 32vw, 400px);
+    border-radius: var(--radius-foto);
+    overflow: hidden;
+    background: var(--color-fond);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-formular]')!;
+  const stare = form.querySelector<HTMLElement>('[data-stare]')!;
+  const numar = '40727252639';
+
+  // „Programează-te” din „Ce te doare?” alege zona și în formular.
+  document.querySelectorAll<HTMLAnchorElement>('[data-programeaza]').forEach((a) =>
+    a.addEventListener('click', () => {
+      (form.elements.namedItem('zona') as HTMLSelectElement).value = a.dataset.programeaza!;
+    }),
+  );
+
+  const valid = (nume: string, valoare: string) =>
+    nume === 'telefon' ? valoare.replace(/[^\d+]/g, '').replace(/^\+?40/, '0').length >= 10 : valoare.trim().length >= 2;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const date = new FormData(form);
+    let primulGresit: HTMLInputElement | null = null;
+    for (const camp of ['nume', 'telefon']) {
+      const input = form.elements.namedItem(camp) as HTMLInputElement;
+      const ok = valid(camp, String(date.get(camp) ?? ''));
+      input.closest('.camp')!.classList.toggle('invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !primulGresit) primulGresit = input;
+    }
+    if (primulGresit) {
+      (primulGresit as HTMLInputElement).focus();
+      return;
+    }
+    const zona = form.querySelector<HTMLSelectElement>('#f-zona')!;
+    const terapie = String(date.get('terapie') || 'Evaluare');
+    const linii = [
+      'Bună ziua! Aș dori o programare la Restart Your Body.',
+      `Nume: ${date.get('nume')}`,
+      `Telefon: ${date.get('telefon')}`,
+      `Ce mă doare: ${zona.selectedOptions[0].text}`,
+      `Terapia: ${terapie}`,
+      `Când: ${date.get('zi')}, ${date.get('interval')}`,
+    ];
+    const mesaj = String(date.get('mesaj') ?? '').trim();
+    if (mesaj) linii.push(`Mesaj: ${mesaj}`);
+    // TODO(real): pe lângă WhatsApp, o copie pe e-mail (Resend) ca programarea să nu se piardă.
+    window.open(`https://wa.me/${numar}?text=${encodeURIComponent(linii.join('\n'))}`, '_blank', 'noopener');
+    stare.textContent = 'Am deschis WhatsApp cu mesajul tău. Apasă „Trimite” acolo.';
+  });
+
+  form.querySelectorAll<HTMLInputElement>('input[required]').forEach((i) =>
+    i.addEventListener('input', () => {
+      if (valid(i.name, i.value)) {
+        i.closest('.camp')!.classList.remove('invalid');
+        i.setAttribute('aria-invalid', 'false');
+      }
+    }),
+  );
+</script>

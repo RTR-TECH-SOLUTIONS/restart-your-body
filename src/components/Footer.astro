@@ -1,0 +1,207 @@
+---
+// Footer închis la culoare, ca la Kinetic: trei căsuțe (logo, program, telefon mare), apoi coloane cu linkuri.
+// Culoarea e prunul fotoliilor de la recepție.
+// TODO(real): pachetul legal (Termeni, Confidențialitate, Cookies + banner) și „Realizat de MR Websites” pe ultimul rând.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { firma, zone, terapii, meniu } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="container-site">
+    <div class="casute">
+      <div class="casuta casuta-logo">
+        <Logo alb class="h-12" />
+      </div>
+      <div class="casuta">
+        <Icon name="clock" class="size-6 text-lila" />
+        <span class="casuta-text">
+          {firma.program.slice(0, 2).map((p) => (
+            <span>
+              {p.zile}: {p.ore}
+            </span>
+          ))}
+        </span>
+      </div>
+      <a href={firma.telefonHref} class="casuta casuta-tel">
+        <span class="tel-mare">{firma.telefon}</span>
+        <span class="casuta-text">programări la telefon sau pe WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="coloane">
+      <div>
+        <p class="col-titlu">Afecțiuni</p>
+        <ul>
+          {
+            zone.map((z) => (
+              <li>
+                <a href="#afectiuni">{z.titlu}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="col-titlu">Terapii</p>
+        <ul>
+          {
+            terapii.map((t) => (
+              <li>
+                <a href="#terapii">{t.titlu}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="col-titlu">Cabinet</p>
+        <ul>
+          {
+            meniu
+              .filter((m) => !['#afectiuni', '#terapii'].includes(m.href))
+              .map((m) => (
+                <li>
+                  <a href={m.href}>{m.text}</a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="col-titlu">Adresă</p>
+        <p class="col-text">
+          {firma.strada}<br />
+          {firma.zona}
+        </p>
+        <a href={firma.instagram} target="_blank" rel="noopener" class="social" aria-label="Instagram @restartyourbody.ro">
+          <Icon name="instagram" class="size-5" />
+        </a>
+      </div>
+    </div>
+
+    <div class="final">
+      <p>© {new Date().getFullYear()} Restart Your Body. Masaj sportiv și terapii manuale în Sectorul 3, București.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-noapte);
+    color: #cfc4d4;
+    padding-top: clamp(40px, 5vw, 64px);
+  }
+  .casute {
+    display: grid;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 12px;
+  }
+  @media (min-width: 900px) {
+    .casute {
+      grid-template-columns: 1.1fr 1fr 1.2fr;
+    }
+  }
+  .casuta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 24px;
+    min-height: 96px;
+  }
+  .casuta + .casuta {
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+  }
+  @media (min-width: 900px) {
+    .casuta + .casuta {
+      border-top: 0;
+      border-left: 1px solid rgb(255 255 255 / 0.16);
+    }
+    .casuta:not(.casuta-logo) {
+      justify-content: center;
+    }
+    .casuta-tel {
+      align-items: center;
+      text-align: center;
+    }
+  }
+  .casuta-text {
+    display: grid;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .casuta-tel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    transition: background-color 180ms var(--ease-out-soft);
+  }
+  .casuta-tel:hover {
+    background: var(--color-noapte-2);
+  }
+  .tel-mare {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+
+  .coloane {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    padding-block: clamp(40px, 5vw, 56px);
+  }
+  @media (min-width: 900px) {
+    .coloane {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .col-titlu {
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .coloane ul {
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .coloane a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .col-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .social {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 16px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: #fff;
+  }
+  .social:hover {
+    background: var(--color-noapte-2);
+  }
+  .final {
+    padding: 20px 0 28px;
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+    font-size: 13px;
+    color: #a89cae;
+  }
+  @media (max-width: 767px) {
+    .final {
+      padding-bottom: 96px;
+    }
+  }
+</style>

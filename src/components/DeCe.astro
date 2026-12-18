@@ -1,0 +1,99 @@
+---
+// „De ce să ne alegi pe noi” de la Kinetic: rânduri cu text în stânga și poză în dreapta.
+import { Picture } from 'astro:assets';
+import fotoEvaluare from '../assets/foto/evaluare.jpg';
+import fotoCabinet from '../assets/foto/cabinet-trx.jpg';
+import fotoExplicatii from '../assets/foto/explicatii-umar.jpg';
+
+const randuri = [
+  {
+    titlu: 'Căutăm cauza, nu doar locul care doare',
+    text: 'Prima ședință începe cu o evaluare: cum stai, cum te miști, unde sunt mușchii contractați. Durerea din cot poate porni din umăr, iar cea de cap din ceafă. Abia apoi se aleg tehnicile, ca să nu plătești ședințe care doar amorțesc simptomul.',
+    link: { href: '#terapii', text: 'Vezi terapiile' },
+    foto: fotoEvaluare,
+    alt: 'Terapeut care evaluează mobilitatea piciorului unui pacient întins pe masă',
+    pozitie: '60% 50%',
+  },
+  {
+    titlu: 'Mai mult decât masaj',
+    text: 'În cabinet ai dry needling, electrostimulare Compex, ventuze, kinesio tape, spalier, TRX și benzi elastice. Cum scrie o pacientă pe Google: tot ce găsești la un centru mare de kinetoterapie poți face la Restart Your Body.',
+    link: { href: '#cabinet', text: 'Vezi cabinetul' },
+    foto: fotoCabinet,
+    alt: 'Camera de tratament cu masă de terapie, spalier și TRX',
+    pozitie: '50% 60%',
+  },
+  {
+    titlu: 'Știi ce se întâmplă la fiecare pas',
+    text: 'Răzvan îți explică ce a găsit, ce face și cum o să te simți după ședință. Pleci cu 2–3 exerciții simple pentru acasă și știi când e cazul să revii. Pacienții pomenesc asta în multe dintre recenzii.',
+    link: { href: '#recenzii', text: 'Citește recenziile' },
+    foto: fotoExplicatii,
+    alt: 'Terapeut care lucrează cu mâinile pe umărul unui pacient',
+    pozitie: '40% 50%',
+  },
+];
+---
+
+<section class="sectiune" aria-labelledby="dece-titlu">
+  <div class="container-site">
+    <h2 id="dece-titlu" class="titlu-2 dece-titlu">De ce să vii la Restart Your Body</h2>
+
+    <div class="dece-randuri">
+      {
+        randuri.map((r) => (
+          <article class="dece-rand">
+            <div class="dece-text">
+              <h3 class="titlu-3">{r.titlu}</h3>
+              <p>{r.text}</p>
+              <a href={r.link.href} class="btn btn-contur">
+                {r.link.text}
+              </a>
+            </div>
+            <div class="foto dece-foto">
+              <Picture
+                src={r.foto}
+                alt={r.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 720, 1000]}
+                sizes="(min-width: 900px) 600px, 100vw"
+                quality={78}
+                style={`object-position: ${r.pozitie}`}
+              />
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .dece-titlu {
+    max-width: 22ch;
+  }
+  .dece-randuri {
+    display: grid;
+    gap: clamp(48px, 7vw, 88px);
+    margin-top: clamp(32px, 5vw, 56px);
+  }
+  .dece-rand {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .dece-rand {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 96px);
+    }
+  }
+  .dece-text p {
+    margin-top: 12px;
+    max-width: 34rem;
+  }
+  .dece-text .btn {
+    margin-top: 24px;
+  }
+  .dece-foto {
+    aspect-ratio: 4 / 3;
+  }
+</style>

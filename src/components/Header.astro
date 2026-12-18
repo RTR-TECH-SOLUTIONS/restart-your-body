@@ -1,0 +1,277 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { firma, meniu } from '../data/site';
+import { u } from '../lib/cale';
+---
+
+<div class="bara-sus">
+  <div class="container-site bara-sus-in">
+    <a href={firma.telefonHref} class="bara-item">
+      <Icon name="phone" class="size-3.5 text-mov" />
+      <span>Sună la <strong>{firma.telefon}</strong></span>
+    </a>
+    <a href="#contact" class="bara-item bara-adresa">
+      <Icon name="pin" class="size-3.5 text-mov" />
+      <span>{firma.adresaScurta}</span>
+    </a>
+    <span class="bara-item">
+      <Icon name="clock" class="size-3.5 text-mov" />
+      <span>{firma.programScurt}</span>
+    </span>
+  </div>
+</div>
+
+<header class="header" data-header>
+  <div class="container-site header-in">
+    <a href={u('/')} class="header-logo" aria-label="Restart Your Body, prima pagină">
+      <Logo class="h-full" />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Meniu principal">
+      <ul>
+        {
+          meniu.map((m) => (
+            <li>
+              <a href={m.href}>{m.text}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header-actiuni">
+      <a href="#programare" class="btn btn-mov max-sm:hidden">Programează-te</a>
+      <button type="button" class="btn-meniu" aria-expanded="false" aria-controls="meniu-mobil" data-meniu-buton>
+        <span class="sr-only">Deschide meniul</span>
+        <Icon name="menu" class="size-6 icon-deschis" />
+        <Icon name="close" class="size-6 icon-inchis" />
+      </button>
+    </div>
+  </div>
+
+  <div class="meniu-mobil" id="meniu-mobil" data-meniu-mobil hidden>
+    <nav aria-label="Meniu mobil" class="container-site">
+      <ul>
+        {
+          meniu.map((m) => (
+            <li>
+              <a href={m.href} data-inchide-meniu>
+                {m.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="meniu-mobil-cta">
+        <a href="#programare" class="btn btn-mov w-full" data-inchide-meniu>Programează-te</a>
+        <a href={firma.telefonHref} class="btn btn-contur w-full">
+          <Icon name="phone" class="size-4" />
+          {firma.telefon}
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .bara-sus {
+    background: var(--color-fond);
+    border-bottom: 1px solid var(--color-line);
+    font-size: 13px;
+    color: var(--color-body);
+  }
+  .bara-sus-in {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px 24px;
+    min-height: 36px;
+  }
+  .bara-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  a.bara-item:hover {
+    color: var(--color-mov);
+  }
+  .bara-item strong {
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  @media (max-width: 767px) {
+    .bara-sus-in {
+      justify-content: space-between;
+    }
+    .bara-adresa {
+      display: none;
+    }
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 200ms var(--ease-out-soft),
+      box-shadow 200ms var(--ease-out-soft);
+  }
+  .header.derulat {
+    border-bottom-color: var(--color-line);
+    box-shadow: 0 6px 20px -14px rgb(34 19 39 / 0.35);
+  }
+  .header-in {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--header-h);
+  }
+  .header-logo {
+    display: block;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  @media (min-width: 1024px) {
+    .header-logo {
+      height: 46px;
+    }
+  }
+
+  .nav-desktop {
+    display: none;
+    margin-inline: auto;
+  }
+  .nav-desktop ul {
+    display: flex;
+    gap: clamp(14px, 1.6vw, 28px);
+  }
+  .nav-desktop a {
+    position: relative;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink);
+    padding-block: 8px;
+  }
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    background: var(--color-mov);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms var(--ease-out-soft);
+  }
+  .nav-desktop a:hover::after,
+  .nav-desktop a.activ::after {
+    transform: scaleX(1);
+  }
+
+  .header-actiuni {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+  }
+  @media (min-width: 1100px) {
+    .nav-desktop {
+      display: block;
+    }
+    .header-actiuni {
+      margin-left: 0;
+    }
+    .btn-meniu {
+      display: none !important;
+    }
+  }
+
+  .btn-meniu {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-ui);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  .btn-meniu :global(.icon-inchis),
+  .btn-meniu[aria-expanded='true'] :global(.icon-deschis) {
+    display: none;
+  }
+  .btn-meniu[aria-expanded='true'] :global(.icon-inchis) {
+    display: block;
+  }
+
+  .meniu-mobil {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-top: 1px solid var(--color-line);
+    box-shadow: 0 24px 40px -24px rgb(34 19 39 / 0.4);
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    padding-block: 8px 24px;
+  }
+  .meniu-mobil li a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .meniu-mobil-cta {
+    display: grid;
+    gap: 10px;
+    margin-top: 20px;
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const buton = document.querySelector<HTMLButtonElement>('[data-meniu-buton]')!;
+  const panou = document.querySelector<HTMLElement>('[data-meniu-mobil]')!;
+
+  const laDerulare = () => header.classList.toggle('derulat', window.scrollY > 40);
+  laDerulare();
+  addEventListener('scroll', laDerulare, { passive: true });
+
+  const seteaza = (deschis: boolean) => {
+    buton.setAttribute('aria-expanded', String(deschis));
+    buton.querySelector('.sr-only')!.textContent = deschis ? 'Închide meniul' : 'Deschide meniul';
+    panou.hidden = !deschis;
+  };
+  buton.addEventListener('click', () => seteaza(buton.getAttribute('aria-expanded') !== 'true'));
+  panou.querySelectorAll('[data-inchide-meniu]').forEach((a) => a.addEventListener('click', () => seteaza(false)));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panou.hidden) {
+      seteaza(false);
+      buton.focus();
+    }
+  });
+  matchMedia('(min-width: 1100px)').addEventListener('change', (m) => m.matches && seteaza(false));
+
+  // Linkul din meniu al secțiunii în care ești.
+  const linkuri = [...document.querySelectorAll<HTMLAnchorElement>('.nav-desktop a')];
+  const sectiuni = linkuri.map((a) => document.querySelector<HTMLElement>(a.hash)).filter((s): s is HTMLElement => !!s);
+  const obs = new IntersectionObserver(
+    (intrari) => {
+      intrari.forEach((i) => {
+        if (!i.isIntersecting) return;
+        linkuri.forEach((a) => a.classList.toggle('activ', a.hash === `#${i.target.id}`));
+      });
+    },
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  sectiuni.forEach((s) => obs.observe(s));
+</script>

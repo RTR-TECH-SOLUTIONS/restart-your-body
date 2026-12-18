@@ -1,0 +1,27 @@
+---
+// Logoul lui Răzvan, vectorizat (potrace) din imaginea primită pe WhatsApp: mov #591D8A + „.ro” gri.
+// Varianta `alb` e pentru footerul închis la culoare.
+// TODO(real): dacă Răzvan are fișierul original al logoului (SVG / PDF / AI), îl punem pe acela.
+import logoSvg from '../assets/logo/logo.svg?raw';
+
+interface Props {
+  alb?: boolean;
+  class?: string;
+}
+const { alb = false, class: cls = '' } = Astro.props;
+const svg = alb ? logoSvg.replace('#591D8A', '#ffffff').replace('#8C8C8C', '#C9B4DC') : logoSvg;
+---
+
+<span class:list={['logo', cls]} set:html={svg} />
+
+<style>
+  .logo {
+    display: block;
+    line-height: 0;
+  }
+  .logo :global(svg) {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+</style>
