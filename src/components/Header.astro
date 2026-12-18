@@ -263,15 +263,15 @@ import { u } from '../lib/cale';
 
   // Linkul din meniu al secțiunii în care ești.
   const linkuri = [...document.querySelectorAll<HTMLAnchorElement>('.nav-desktop a')];
-  const sectiuni = linkuri.map((a) => document.querySelector<HTMLElement>(a.hash)).filter((s): s is HTMLElement => !!s);
   const obs = new IntersectionObserver(
     (intrari) => {
       intrari.forEach((i) => {
         if (!i.isIntersecting) return;
+        // Secțiunile fără link în meniu (hero, „de ce”) scot sublinierea.
         linkuri.forEach((a) => a.classList.toggle('activ', a.hash === `#${i.target.id}`));
       });
     },
     { rootMargin: '-45% 0px -50% 0px' },
   );
-  sectiuni.forEach((s) => obs.observe(s));
+  document.querySelectorAll<HTMLElement>('main > section').forEach((s) => obs.observe(s));
 </script>
